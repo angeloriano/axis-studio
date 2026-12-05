@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' ws: wss:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Axis Studio &amp; Comunicação — Fotografia, Filmagens &amp; Direção Criativa</title>
+    <meta
+      name="description"
+      content="Axis Studio (@axisstudiocomunicacao), liderado pelo CEO & Diretor Criativo Félix Limonge: fotografia, filmes 4K, storymaker, design, social media, tráfego pago e locação de estúdio em Arcoverde e região."
+    />
+    <meta name="theme-color" content="#100904" />
+    <link rel="icon" type="image/jpeg" href="./images/axis-logo.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Warm Walnut & Brass Studio Workbench Backdrop -->
+    <div class="studio-grid-bg" aria-hidden="true"></div>
+
+    <!-- Subtle 35mm Celluloid Film Grain Overlay -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Contextual Magnetic Studio Cursor (Desktop Pointer Devices) -->
+    <div id="studio-cursor" class="studio-cursor" aria-hidden="true">
+      <span id="studio-cursor-label" class="studio-cursor__label"></span>
+    </div>
+
+    <!-- Oryzo-inspired Cream Vertical Right-Edge Interactive Tab -->
+    <button
+      id="rig-edge-tab"
+      type="button"
+      class="edge-model-tab"
+      aria-expanded="false"
+      aria-controls="rig-inspector"
+      title="Abrir Inspetor 3D do Estúdio"
+    >
+      <span class="edge-model-tab__dot" aria-hidden="true"></span>
+      <span>AXIS-01 STUDIO</span>
+    </button>
+
+    <!-- 3D Rig Inspector Drawer -->
+    <aside id="rig-inspector" class="inspect-panel" aria-hidden="true">
+      <div class="inspect-panel__head">
+        <div>
+          <span class="mono-tag">BLENDER 3D RIG • GLB</span>
+          <strong>Inspecionar Mesa &amp; Câmera</strong>
+        </div>
+        <button id="rig-inspector-close" type="button" class="ghost-btn">Fechar ✕</button>
+      </div>
+      <p class="inspect-panel__hint">Arraste sobre a mesa 3D para orbitar livremente ou escolha um ângulo:</p>
+      <div class="inspect-panel__group">
+        <span class="mono-tag">ÂNGULO DA CÂMERA</span>
+        <div class="inspect-panel__row">
+          <button type="button" class="pill-opt is-active" data-cam-preset="overhead">Mesa Overhead</button>
+          <button type="button" class="pill-opt" data-cam-preset="lens">Lente 50mm</button>
+          <button type="button" class="pill-opt" data-cam-preset="puck">Medalhão Axis</button>
+          <button type="button" class="pill-opt" data-cam-preset="caderneta">Caderneta &amp; Lápis</button>
+        </div>
+      </div>
+      <div class="inspect-panel__group">
+        <span class="mono-tag">ILUMINAÇÃO DO ESTÚDIO</span>
+        <div class="inspect-panel__row">
+          <button type="button" class="pill-opt is-active" data-light-preset="natural">Luz de Estúdio</button>
+          <button type="button" class="pill-opt" data-light-preset="tungsten">Tungstênio Ouro</button>
+          <button type="button" class="pill-opt" data-light-preset="cinema">Cena Noturna</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Minimal Fixed Top Bar -->
+    <header class="topbar">
+      <a href="#hero" class="brand" data-smooth-scroll aria-label="Axis Studio Início">
+        <span class="brand__avatar-wrap">
+          <img src="./images/axis-logo.jpg" alt="Logo Axis Studio Comunicação" class="brand__avatar" />
+        </span>
+        <span class="brand__meta">
+          <span class="brand__name">AXIS STUDIO</span>
+          <span class="brand__sub">ARCOVERDE • PE</span>
+        </span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Navegação por capítulos">
+        <a href="#hero" class="nav-link is-active" data-nav-section="hero" data-smooth-scroll>Intro</a>
+        <a href="#direcao" class="nav-link" data-nav-section="direcao" data-smooth-scroll>Direção</a>
+        <a href="#portfolio" class="nav-link" data-nav-section="portfolio" data-smooth-scroll>Portfólio</a>
+        <a href="#lente" class="nav-link" data-nav-section="lente" data-smooth-scroll>Óptica</a>
+        <a href="#servicos" class="nav-link" data-nav-section="servicos" data-smooth-scroll>Serviços</a>
+        <a href="#footer" class="nav-link" data-nav-section="footer" data-smooth-scroll>Contato</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a
+          href="https://wa.me/5587996394052?text=Ol%C3%A1%20Axis%20Studio!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ghost-btn ghost-btn--accent"
+          data-cursor="AGENDAR ↗"
+        >
+          <span>Agendar</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="overlay-open" type="button" class="ghost-btn" aria-expanded="false" aria-controls="overlay">
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <!-- Lusion Curtain Overlay -->
+    <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay__title" aria-hidden="true">
+      <div id="overlay__content">
+        <div id="overlay__content-inner">
+          <div class="overlay__header">
+            <span class="mono-tag">AXIS STUDIO &amp; COMMUNICATION — NAVEGAÇÃO &amp; CRÉDITOS</span>
+            <button id="overlay-close" type="button" class="overlay__close-btn">Fechar ✕</button>
+          </div>
+
+          <div id="overlay__content-inner-inner">
+            <h2 id="overlay__title" class="overlay__title">
+              Transformando momentos em <em class="serif-italic">grandes histórias</em> — sob direção de Félix Limonge.
+            </h2>
+
+            <div class="overlay__columns">
+              <div>
+                <span class="mono-tag overlay__col-label">CAPÍTULOS DO SITE</span>
+                <ul class="overlay__list">
+                  <li data-index="01."><a href="#hero" class="overlay-jump" data-smooth-scroll>Introdução &amp; Mesa 3D</a></li>
+                  <li data-index="02."><a href="#direcao" class="overlay-jump" data-smooth-scroll>Direção Criativa — Félix Limonge</a></li>
+                  <li data-index="03."><a href="#portfolio" class="overlay-jump" data-smooth-scroll>Portfólio WebGL Scroll Sync</a></li>
+                  <li data-index="04."><a href="#lente" class="overlay-jump" data-smooth-scroll>Óptica &amp; Color Grading</a></li>
+                  <li data-index="05."><a href="#servicos" class="overlay-jump" data-smooth-scroll>Serviços &amp; Benchmark</a></li>
+                  <li data-index="06."><a href="#equipe" class="overlay-jump" data-smooth-scroll>Equipe &amp; Cenários</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <span class="mono-tag overlay__col-label">CANAIS &amp; LIDERANÇA</span>
+                <ul class="overlay__list">
+                  <li data-index="CEO.">
+                    <a href="https://www.instagram.com/limonge_lima" target="_blank" rel="noopener noreferrer">
+                      Félix Limonge (@limonge_lima) ↗
+                    </a>
+                  </li>
+                  <li data-index="IG.">
+                    <a href="https://www.instagram.com/axisstudiocomunicacao" target="_blank" rel="noopener noreferrer">
+                      @axisstudiocomunicacao ↗
+                    </a>
+                  </li>
+                  <li data-index="WA.">
+                    <a href="https://wa.me/5587996394052" target="_blank" rel="noopener noreferrer">
+                      WhatsApp (87) 99639-4052 ↗
+                    </a>
+                  </li>
+                  <li data-index="LOC.">
+                    <span>Arcoverde e região — Pernambuco, Brasil</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="overlay__footer">
+              <p>
+                Estúdio completo com cenários exclusivos, iluminação profissional, equipe multidisciplinar e
+                estratégia digital sob medida para marcas, eventos e retratos pessoais.
+              </p>
+              <span class="mono-tag">SUA HISTÓRIA, NOSSA INSPIRAÇÃO.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unified Bottom Chapter & WebGL Navigation Dock -->
+    <div id="chapter-dock" class="chapter-dock">
+      <div id="chapter-menu" class="dock-popover" aria-hidden="true">
+        <span class="mono-tag">IR PARA CAPÍTULO</span>
+        <div class="dock-popover__links">
+          <a href="#hero" class="dock-link is-active" data-nav-section="hero" data-smooth-scroll>
+            <span>01</span><strong>Intro &amp; Mesa 3D</strong>
+          </a>
+          <a href="#direcao" class="dock-link" data-nav-section="direcao" data-smooth-scroll>
+            <span>02</span><strong>CEO Diretor Criativo</strong>
+          </a>
+          <a href="#portfolio" class="dock-link" data-nav-section="portfolio" data-smooth-scroll>
+            <span>03</span><strong>Portfólio WebGL</strong>
+          </a>
+          <a href="#lente" class="dock-link" data-nav-section="lente" data-smooth-scroll>
+            <span>04</span><strong>Óptica &amp; Luz</strong>
+          </a>
+          <a href="#servicos" class="dock-link" data-nav-section="servicos" data-smooth-scroll>
+            <span>05</span><strong>Serviços &amp; Benchmark</strong>
+          </a>
+          <a href="#equipe" class="dock-link" data-nav-section="equipe" data-smooth-scroll>
+            <span>06</span><strong>Equipe &amp; Contato</strong>
+          </a>
+        </div>
+      </div>
+
+      <div id="settings__drawer" class="dock-popover" aria-hidden="true">
+        <div class="webgl-pill__group">
+          <span class="webgl-pill__label">Shader de Lente (WebGL)</span>
+          <div class="webgl-pill__options" role="radiogroup" aria-label="Modo de shader">
+            <button type="button" class="pill-opt is-active" data-shader-mode="0">Cinema Gold</button>
+            <button type="button" class="pill-opt" data-shader-mode="1">Velocity Sync</button>
+            <button type="button" class="pill-opt" data-shader-mode="2">Editorial P&amp;B</button>
+          </div>
+        </div>
+
+        <div class="webgl-pill__group">
+          <span class="webgl-pill__label">Motor Scroll Sync</span>
+          <div class="webgl-pill__options" role="radiogroup" aria-label="Modo de sincronização">
+            <button type="button" class="pill-opt is-active" data-no-fix="0" data-fixed-with-padding="1">
+              Lusion Padding Fix
+            </button>
+            <button type="button" class="pill-opt" data-no-fix="1" data-fixed-with-padding="0">
+              Fixed Padrão
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter-dock__bar">
+        <button id="chapter-toggle" type="button" class="dock-btn dock-btn--primary" aria-expanded="false">
+          <span class="dock-progress" id="dock-progress"></span>
+          <span id="dock-current-label">01 / INTRO</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <button id="dock-3d-btn" type="button" class="dock-btn" title="Inspecionar Rig 3D">
+          <span>3D Rig</span>
+        </button>
+
+        <button id="settings__button" type="button" class="dock-btn" aria-expanded="false">
+          <span class="webgl-pill__pulse" aria-hidden="true"></span>
+          <span>WebGL</span>
+        </button>
+
+        <button id="sound-toggle" type="button" class="dock-btn" aria-pressed="false" title="Ativar feedback sonoro de obturador">
+          <span id="sound-label">Som: Off</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lightbox Modal with Production Credits & Pager -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="lightbox__backdrop" data-close-lightbox></div>
+      <div class="lightbox__card">
+        <div class="lightbox__media">
+          <img id="lightbox__img" src="" alt="" />
+        </div>
+        <div class="lightbox__body">
+          <div class="lightbox__top">
+            <div class="lightbox__pager">
+              <span id="lightbox__counter" class="mono-tag">01 / 09</span>
+              <button id="lightbox__prev" type="button" class="icon-circle-btn" aria-label="Projeto anterior">←</button>
+              <button id="lightbox__next" type="button" class="icon-circle-btn" aria-label="Próximo projeto">→</button>
+            </div>
+            <button type="button" class="ghost-btn" data-close-lightbox>Fechar ✕</button>
+          </div>
+
+          <span id="lightbox__tag" class="mono-tag text-gold">PORTFÓLIO AXIS</span>
+          <h3 id="lightbox__title" class="lightbox__title">Título do Projeto</h3>
+          <p id="lightbox__desc" class="lightbox__desc"></p>
+
+          <div class="lightbox__specs">
+            <div>
+              <span class="mono-tag">DIREÇÃO CRIATIVA</span>
+              <strong id="lightbox__director">Félix Limonge</strong>
+            </div>
+            <div>
+              <span class="mono-tag">CATEGORIA</span>
+              <strong id="lightbox__cat">Estúdio</strong>
+            </div>
+            <div>
+              <span class="mono-tag">PRODUÇÃO</span>
+              <strong id="lightbox__crew">Equipe Axis Studio</strong>
+            </div>
+            <div>
+              <span class="mono-tag">LOCAL</span>
+              <strong>Arcoverde · PE</strong>
+            </div>
+          </div>
+
+          <div class="lightbox__actions">
+            <a id="lightbox__wa" href="https://wa.me/5587996394052" target="_blank" rel="noopener noreferrer" class="ghost-btn ghost-btn--accent">
+              Reservar este formato ↗
+            </a>
+            <a id="lightbox__ig" href="https://www.instagram.com/axisstudiocomunicacao" target="_blank" rel="noopener noreferrer" class="ghost-btn">
+              Ver post no Instagram ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security & Privacy (LGPD) Governance Modal -->
+    <div id="governance-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="governance-title" aria-hidden="true">
+      <div class="lightbox__backdrop" data-close-governance></div>
+      <div class="governance-modal__card">
+        <div class="lightbox__top">
+          <span class="mono-tag text-gold">GOVERNANÇA, PRIVACIDADE &amp; SEGURANÇA (LGPD)</span>
+          <button type="button" class="ghost-btn" data-close-governance>Fechar ✕</button>
+        </div>
+        <h3 id="governance-title">Arquitetura Segura &amp; Respeito aos Seus Dados</h3>
+        <p>
+          O portal digital da <strong>Axis Studio Comunicação</strong> foi desenvolvido sob boas práticas de
+          segurança da informação e transparência em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
+        </p>
+        <ul class="governance-list">
+          <li>Zero rastreadores invasivos: não utilizamos cookies publicitários ou scripts de telemetria ocultos.</li>
+          <li>Arquitetura estática blindada por Content Security Policy (CSP) rigorosa, bloqueando scripts não autorizados.</li>
+          <li>Navegação criptografada via HTTPS e validação explícita de links oficiais (@axisstudiocomunicacao e WhatsApp).</li>
+          <li>Atendimento direto: suas informações de contato são tratadas apenas quando você inicia conversa voluntária no WhatsApp.</li>
+        </ul>
+        <div class="lightbox__actions">
+          <button type="button" class="ghost-btn ghost-btn--accent" data-close-governance>Entendido ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Wrapper containing Unified WebGL Canvas -->
+    <main id="wrapper">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+
+      <!-- CHAPTER 01: ORYZO-INSPIRED WORKBENCH HERO -->
+      <section id="hero" class="hero" data-chapter-label="01 / INTRO">
+        <div class="hero__wordmark-row">
+          <div class="hero__brand-lockup">
+            <h1 class="hero__giant-wordmark">AXIS</h1>
+            <div class="hero__micro-stamp">
+              <span class="mono-tag">FEITO PARA QUADROS.</span>
+              <span class="mono-tag">CONSTRUÍDO PARA <em class="serif-italic text-gold">HISTÓRIAS.</em></span>
+            </div>
+          </div>
+          <div class="hero__status-stack">
+            <span class="mono-tag status-live"><span class="status-dot"></span> AGENDA ABERTA • ARCOVERDE-PE</span>
+            <span class="mono-tag">DIREÇÃO CRIATIVA: FÉLIX LIMONGE</span>
+          </div>
+        </div>
+
+        <div class="hero__middle-stage">
+          <div class="hero__empty-stage" aria-hidden="true"></div>
+          <p class="hero__right-blurb">
+            Projetado para capturar luz, direção e presença em cada quadro. A Axis transforma o momento mais simples
+            em <em class="serif-italic">cinema autoral.</em>
+          </p>
+        </div>
+
+        <div class="hero__bottom-row">
+          <div class="oryzo-plaque">
+            <div class="oryzo-plaque__title">
+              PRODUZIDO POR AXIS STUDIO, O ESTÚDIO DE COMUNICAÇÃO DE ARCOVERDE.
+            </div>
+            <p class="oryzo-plaque__sub">
+              Fotografia, filmagens 4K, direção criativa, storymaker, design e tráfego pago sob assinatura de Félix Limonge.
+            </p>
+            <div class="oryzo-plaque__actions">
+              <a
+                href="https://wa.me/5587996394052?text=Ol%C3%A1%20Axis%20Studio!%20Quero%20agendar%20uma%20produ%C3%A7%C3%A3o."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ghost-btn ghost-btn--accent"
+                data-cursor="AGENDAR ↗"
+              >
+                Fale com a Axis ↗
+              </a>
+              <a href="#direcao" class="ghost-btn" data-smooth-scroll>
+                Conhecer a Direção ↓
+              </a>
+            </div>
+          </div>
+
+          <a href="#direcao" class="hero__scroll-prompt" data-smooth-scroll>
+            <span class="mono-tag">↓ ROLE PARA CONTINUAR</span>
+          </a>
+
+          <!-- Floating Corner Preview Card Featuring CEO Diretor Criativo -->
+          <button
+            type="button"
+            class="hero__reel-card"
+            data-lightbox-index="0"
+            data-cursor="ABRIR ↗"
+          >
+            <img src="./images/post-01-ceo-diretor.jpg" alt="Félix Limonge — CEO Diretor Criativo Axis Studio" />
+            <div class="hero__reel-info">
+              <span class="mono-tag">CEO • DIRETOR CRIATIVO</span>
+              <strong>Félix Limonge · Axis</strong>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- KINETIC EDITORIAL TICKER (Awwwards Film & Photography Studio Identity) -->
+      <div class="editorial-marquee" aria-hidden="true">
+        <div class="editorial-marquee__track">
+          <span>AXIS STUDIO COMUNICAÇÃO</span>
+          <span class="marquee-sep">✦</span>
+          <em>Transformando Momentos em Grandes Histórias</em>
+          <span class="marquee-sep">✦</span>
+          <span>DIREÇÃO CRIATIVA: FÉLIX LIMONGE</span>
+          <span class="marquee-sep">✦</span>
+          <em>Fotografia • Filmes 4K • Storymaker • Tráfego Pago • Locação</em>
+          <span class="marquee-sep">✦</span>
+          <span>ARCOVERDE &amp; REGIÃO — PE</span>
+          <span class="marquee-sep">✦</span>
+          <span>AXIS STUDIO COMUNICAÇÃO</span>
+          <span class="marquee-sep">✦</span>
+          <em>Transformando Momentos em Grandes Histórias</em>
+          <span class="marquee-sep">✦</span>
+          <span>DIREÇÃO CRIATIVA: FÉLIX LIMONGE</span>
+          <span class="marquee-sep">✦</span>
+          <em>Fotografia • Filmes 4K • Storymaker • Tráfego Pago • Locação</em>
+          <span class="marquee-sep">✦</span>
+          <span>ARCOVERDE &amp; REGIÃO — PE</span>
+          <span class="marquee-sep">✦</span>
+        </div>
+      </div>
+
+      <!-- CHAPTER 02: DEDICATED SPOTLIGHT — CEO DIRETOR CRIATIVO (FÉLIX LIMONGE) -->
+      <section id="direcao" class="director-section" data-chapter-label="02 / DIREÇÃO">
+        <div class="section-intro reveal-item">
+          <div class="section-intro__meta">
+            <span class="mono-tag">02 / A VISÃO POR TRÁS DA LENTE</span>
+            <span class="mono-tag">LIDERANÇA &amp; ASSINATURA EDITORIAL</span>
+          </div>
+          <h2 class="display-editorial">
+            Ideias que viram <em class="serif-italic text-gold">histórias</em> sob a direção de Félix Limonge.
+          </h2>
+        </div>
+
+        <div class="director-spread">
+          <div class="director-spread__visual">
+            <div class="sync-frame-bar">
+              <span class="mono-tag">CEO • DIRETOR CRIATIVO</span>
+              <span class="mono-tag">@LIMONGE_LIMA</span>
+            </div>
+            <article
+              class="webgl-image ratio-portrait"
+              tabindex="0"
+              role="button"
+              aria-label="Abrir retrato oficial de Félix Limonge — CEO Diretor Criativo"
+              data-cursor="VER DOSSIÊ ↗"
+              data-lightbox-index="0"
+              data-lightbox-src="./images/post-01-ceo-diretor.jpg"
+              data-lightbox-title="Félix Limonge — CEO &amp; Diretor Criativo"
+              data-lightbox-cat="Direção Criativa &amp; Liderança"
+              data-lightbox-director="Félix Limonge (@limonge_lima)"
+              data-lightbox-crew="Edição Axis Journal &amp; Studio"
+              data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao/p/DfBAADZmLre/"
+              data-lightbox-desc="À frente da Axis Studio Comunicação em Arcoverde, Félix Limonge une visão estratégica, estética cinematográfica e direção de arte para transformar cada projeto em narrativa memorável."
+            >
+              <img src="./images/post-01-ceo-diretor.jpg" alt="Félix Limonge — CEO Diretor Criativo da Axis Studio" loading="eager" />
+              <div class="webgl-image__hud">
+                <span class="mono-tag">FÉLIX LIMONGE • CEO</span>
+                <span class="webgl-image__zoom">VER DOSSIÊ ↗</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="director-spread__editorial reveal-item">
+            <span class="director-badge mono-tag">EDIÇÃO DE CAPA • AXIS JOURNAL</span>
+            <blockquote class="director-quote">
+              “Uma marca ou um momento não precisa apenas de registro — precisa de <em class="serif-italic text-gold">direção, alma e intenção</em> em cada quadro.”
+            </blockquote>
+            <p class="director-bio">
+              Fundador e <strong>CEO Diretor Criativo</strong> da Axis Studio Comunicação,
+              <strong>Félix Limonge</strong> (<code>@limonge_lima</code>) conduz o olhar conceitual do estúdio —
+              conectando roteiro, direção de arte, fotografia autoral e posicionamento digital para que pessoas e empresas de Arcoverde e região comuniquem autoridade desde o primeiro segundo.
+            </p>
+
+            <!-- Studio Production Credits Ledger (Awwwards Style) -->
+            <div class="director-credits">
+              <div class="director-credit-row">
+                <span class="mono-tag">CARGO</span>
+                <strong>Fundador &amp; CEO Diretor Criativo</strong>
+              </div>
+              <div class="director-credit-row">
+                <span class="mono-tag">MANIFESTO</span>
+                <strong>Transformando momentos em grandes histórias</strong>
+              </div>
+              <div class="director-credit-row">
+                <span class="mono-tag">FOCO ESTRATÉGICO</span>
+                <strong>Direção Criativa, Campanhas, Audiovisual &amp; Posicionamento</strong>
+              </div>
+              <div class="director-credit-row">
+                <span class="mono-tag">ACERVO PUBLICADO</span>
+                <strong>333+ Produções • 2.9K+ Seguidores Verificados</strong>
+              </div>
+            </div>
+
+            <div class="director-actions">
+              <a
+                href="https://wa.me/5587996394052?text=Ol%C3%A1%20F%C3%A9lix%20e%20equipe%20Axis!%20Gostaria%20de%20conversar%20sobre%20dire%C3%A7%C3%A3o%20criativa%20para%20o%20meu%20projeto."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ghost-btn ghost-btn--lg ghost-btn--accent"
+                data-cursor="CONVERSAR ↗"
+              >
+                Falar sobre Direção Criativa ↗
+              </a>
+              <a
+                href="https://www.instagram.com/limonge_lima"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ghost-btn ghost-btn--lg"
+              >
+                @limonge_lima ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: CURATED DIVERSE INSTAGRAM ARCHIVE IN WEBGL-SCROLL-SYNC -->
+      <section id="portfolio" class="gallery-section" data-chapter-label="03 / PORTFÓLIO">
+        <div class="section-intro reveal-item">
+          <div class="section-intro__meta">
+            <span class="mono-tag">03 / TRABALHOS REALIZADOS • @AXISSTUDIOCOMUNICACAO</span>
+            <span class="mono-tag">MARCAS, INSTITUCIONAL, CULTURA &amp; ESTÚDIO</span>
+          </div>
+          <h2 class="display-editorial">
+            Campanhas reais para <em class="serif-italic text-gold">marcas, cultura</em> e retratos autorais.
+          </h2>
+
+          <div class="portfolio-filters" role="tablist" aria-label="Filtrar projetos por categoria">
+            <button type="button" class="ghost-btn is-filter-active" data-filter="all">Todos (9)</button>
+            <button type="button" class="ghost-btn" data-filter="marcas">Marcas &amp; Campanhas (3)</button>
+            <button type="button" class="ghost-btn" data-filter="editorial">Editorial &amp; Retratos (3)</button>
+            <button type="button" class="ghost-btn" data-filter="cultura">Cultura &amp; Celebrações (3)</button>
+          </div>
+        </div>
+
+        <!-- ATO I: MARCAS, INSTITUCIONAL & DIREÇÃO COMERCIAL (Triptych) -->
+        <div class="sync-triptych filter-block">
+          <div class="sync-frame-bar">
+            <span class="mono-tag">ATO I · LANÇAMENTO DE MARCAS, INSTITUCIONAL &amp; AUDIOVISUAL</span>
+            <span class="mono-tag">DIREÇÃO CRIATIVA • ARCOVERDE</span>
+          </div>
+
+          <div class="sync-triptych__grid">
+            <div class="work-card" data-work-cat="marcas">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Casa Comfort Arcoverde"
+                data-cursor="VER CASE ↗"
+                data-lightbox-index="1"
+                data-lightbox-src="./images/work-casa-comfort-1.jpg"
+                data-lightbox-title="Casa Comfort — Lançamento &amp; Lookbook"
+                data-lightbox-cat="Marcas &amp; Direção de Arte"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="Fotografia de Produto &amp; Design Axis"
+                data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao/p/DggG3cSmJTL/"
+                data-lightbox-desc="Campanha de chegada da Casa Comfort em Arcoverde: fotografia editorial de peças de luxo, ambientação de interiores e diagramação em estética lookbook."
+              >
+                <img src="./images/work-casa-comfort-1.jpg" alt="Campanha Casa Comfort Arcoverde produzida pela Axis Studio" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">MARCA • CASA COMFORT</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">CASA COMFORT · LANÇAMENTO</span>
+                <h3>Lookbook &amp; Fotografia de Interiores</h3>
+                <p>Direção estética, fotografia de produto e campanha de posicionamento.</p>
+              </div>
+            </div>
+
+            <div class="work-card work-card--featured" data-work-cat="marcas">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Retrato Oficial Dom José"
+                data-cursor="VER CASE ↗"
+                data-lightbox-index="2"
+                data-lightbox-src="./images/work-dom-jose.jpg"
+                data-lightbox-title="Dom José — Retratos Oficiais da Diocese"
+                data-lightbox-cat="Institucional &amp; Autoridade"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="Estúdio Axis · 973+ Curtidas"
+                data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao/p/Dfp3sBhmOw1/"
+                data-lightbox-desc="Sessão solene oficial de Sua Excelência Reverendíssima Dom José, Bispo da Diocese, em fundo infinito claro com iluminação clássica de estúdio."
+              >
+                <img src="./images/work-dom-jose.jpg" alt="Retrato oficial de Dom José produzido no estúdio Axis" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">INSTITUCIONAL • 973+ CURTIDAS</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">DIOCESE · RETRATO OFICIAL</span>
+                <h3>Dom José — Fotografia Institucional</h3>
+                <p>Iluminação clássica em fundo infinito para retratos oficiais de autoridade.</p>
+              </div>
+            </div>
+
+            <div class="work-card" data-work-cat="marcas">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Campanha Comercial e Filme Publicitário"
+                data-cursor="VER CASE ↗"
+                data-lightbox-index="3"
+                data-lightbox-src="./images/commercial-editorial.jpg"
+                data-lightbox-title="Campanha Comercial &amp; Filme Publicitário"
+                data-lightbox-cat="Audiovisual &amp; Tráfego Pago"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="Direção de Fotografia &amp; Edição Axis Studio"
+                data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao"
+                data-lightbox-desc="Produção audiovisual comercial com roteiro estratégico, iluminação de cinema 4K e corte dinâmico otimizado para anúncios regionais."
+              >
+                <img src="./images/commercial-editorial.jpg" alt="Produção de campanha comercial cinematográfica em estúdio" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">FILME • CAMPANHA 4K</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">AUDIOVISUAL · CAMPANHAS</span>
+                <h3>Filmes Comerciais &amp; Tráfego</h3>
+                <p>Roteiro, captação 4K e criativos pensados para conversão e posicionamento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATO II: FINE ART LOW-KEY (Solo Focal) + OUTUBRO ROSA + BEAUTY -->
+        <div class="sync-solo filter-block">
+          <div class="sync-frame-bar">
+            <span class="mono-tag">ATO II · ESTÚDIO FINE ART — “ENTRE SOMBRAS E SILÊNCIOS”</span>
+            <span class="mono-tag">LOW-KEY • @VIN.IFOTOGRAFIA</span>
+          </div>
+          <div class="work-card" data-work-cat="editorial">
+            <article
+              class="webgl-image ratio-portrait"
+              tabindex="0"
+              role="button"
+              aria-label="Abrir projeto Fine Art Low-Key"
+              data-cursor="VER OBRA ↗"
+              data-lightbox-index="4"
+              data-lightbox-src="./images/work-lowkey-portrait.jpg"
+              data-lightbox-title="Entre Sombras e Silêncios — Low-Key Studio"
+              data-lightbox-cat="Fine Art &amp; Chiaroscuro"
+              data-lightbox-director="Félix Limonge"
+              data-lightbox-crew="@vin.ifotografia &amp; @jadsonk.fotografias"
+              data-lightbox-ig="https://www.instagram.com/jadsonk.fotografias/p/De3-dJDmvpF/"
+              data-lightbox-desc="Estudo de luz recortada em baixa chave (low-key) explorando contorno, silhueta e contraste dramático em estúdio."
+            >
+              <img src="./images/work-lowkey-portrait.jpg" alt="Retrato artístico low-key com recorte de luz em estúdio" />
+              <div class="webgl-image__hud">
+                <span class="mono-tag">FINE ART • CHIAROSCURO</span>
+                <span class="webgl-image__zoom">VER CASE ↗</span>
+              </div>
+            </article>
+            <div class="work-card__caption">
+              <span class="mono-tag">@VIN.IFOTOGRAFIA · FINE ART</span>
+              <h3>Chiaroscuro &amp; Luz Recortada</h3>
+              <p>Fotografia autoral de alto impacto visual com controle cirúrgico de sombras.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATO II B: OUTUBRO ROSA & BEAUTY CLEAN (Duo Grid) -->
+        <div class="sync-duo filter-block">
+          <div class="sync-frame-bar">
+            <span class="mono-tag">SÉRIE RETRATOS · CAMPANHA SOCIAL &amp; FUNDO INFINITO</span>
+            <span class="mono-tag">OUTUBRO ROSA + BEAUTY</span>
+          </div>
+
+          <div class="sync-duo__grid">
+            <div class="work-card" data-work-cat="editorial">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Campanha Outubro Rosa"
+                data-cursor="VER HISTÓRIA ↗"
+                data-lightbox-index="5"
+                data-lightbox-src="./images/work-outubro-rosa.jpg"
+                data-lightbox-title="Outubro Rosa — Histórias de Superação"
+                data-lightbox-cat="Campanha Social &amp; Retrato"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="Equipe Axis · 588+ Curtidas"
+                data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao/p/DekOslHGBRy/"
+                data-lightbox-desc="Produção especial de Outubro Rosa celebrando a vida e a vitória contra o câncer de mama — um dos registros de maior repercussão do estúdio (138+ comentários)."
+              >
+                <img src="./images/work-outubro-rosa.jpg" alt="Retrato da campanha Outubro Rosa no estúdio Axis" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">OUTUBRO ROSA • 588+ CURTIDAS</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">CAMPANHA SOCIAL · 138 COMENTÁRIOS</span>
+                <h3>Outubro Rosa — Vida &amp; Superação</h3>
+                <p>Retrato em ciclorama lilás unindo sensibilidade, propósito e alcance orgânico.</p>
+              </div>
+            </div>
+
+            <div class="work-card" data-work-cat="editorial">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Beauty Lara Bezerrt"
+                data-cursor="VER OBRA ↗"
+                data-lightbox-index="6"
+                data-lightbox-src="./images/post-12-studio-portrait.jpg"
+                data-lightbox-title="Lara Bezerrt — Beauty em Fundo Infinito"
+                data-lightbox-cat="Beauty &amp; Posicionamento"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="Collab @beezerrt · Estúdio Axis"
+                data-lightbox-ig="https://www.instagram.com/beezerrt/p/DgQFFKIFcus99FqWibfgYi6AaS2FFqGqiPbpCo0/"
+                data-lightbox-desc="Ensaio beauty minimalista em fundo infinito neutro com luz difusa envolvente, destacando expressão, pele natural e editorial limpo."
+              >
+                <img src="./images/post-12-studio-portrait.jpg" alt="Ensaio Beauty de Lara Bezerrt em fundo infinito" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">BEAUTY • @BEEZERRT</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">@BEEZERRT · FUNDO INFINITO</span>
+                <h3>Beauty &amp; Retrato Minimalista</h3>
+                <p>Luz suave de softbox grande sobre ciclorama neutro para moda e beleza.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATO III: CULTURA, CELEBRAÇÕES & CENÁRIOS (Triptych) -->
+        <div class="sync-triptych filter-block">
+          <div class="sync-frame-bar">
+            <span class="mono-tag">ATO III · CULTURA NORDESTINA, ANIVERSÁRIOS &amp; CENÁRIOS DE ESTÚDIO</span>
+            <span class="mono-tag">RECIFE • ARCOVERDE</span>
+          </div>
+
+          <div class="sync-triptych__grid">
+            <div class="work-card" data-work-cat="cultura">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Ensaio Spotlight Aniversário"
+                data-cursor="VER OBRA ↗"
+                data-lightbox-index="7"
+                data-lightbox-src="./images/work-aniversario-spotlight.jpg"
+                data-lightbox-title="Ensaio Spotlight — Ciclo &amp; Celebração"
+                data-lightbox-cat="Aniversário &amp; Estúdio"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="Equipe Axis Studio"
+                data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao/p/DgGn23kmPas/"
+                data-lightbox-desc="Ensaio comemorativo em estúdio utilizando projeção circular (spotlight/snoot) sobre fundo clean para criar contraste geométrico moderno."
+              >
+                <img src="./images/work-aniversario-spotlight.jpg" alt="Ensaio de aniversário com iluminação spotlight no estúdio Axis" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">SPOTLIGHT • ANIVERSÁRIO</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">ENSAIO EM ESTÚDIO · SNOOT</span>
+                <h3>Spotlight — Aniversário</h3>
+                <p>Recorte geométrico de luz e direção editorial para novos ciclos.</p>
+              </div>
+            </div>
+
+            <div class="work-card work-card--featured" data-work-cat="cultura">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Quadrilha Portal do Sertão no Marco Zero"
+                data-cursor="VER COBERTURA ↗"
+                data-lightbox-index="8"
+                data-lightbox-src="./images/work-marco-zero.jpg"
+                data-lightbox-title="Portal do Sertão — Cobertura no Marco Zero"
+                data-lightbox-cat="Cultura &amp; Eventos Regionais"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="@vin.ifotografia &amp; Vértice Audiovisual"
+                data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao/p/Dffa4yCmMqJ/"
+                data-lightbox-desc="Cobertura fotográfica e bastidores cinematográficos dos noivos da Quadrilha Junina Portal do Sertão (campeã nacional) em Arcoverde e no Marco Zero do Recife."
+              >
+                <img src="./images/work-marco-zero.jpg" alt="Fotógrafo da Axis Studio em cobertura no Marco Zero do Recife" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">CULTURA • MARCO ZERO RECIFE</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">PORTAL DO SERTÃO · EXTERNA</span>
+                <h3>Cobertura Cultural &amp; Bastidores</h3>
+                <p>Produção audiovisual e fotográfica de grande porte em Recife e Arcoverde.</p>
+              </div>
+            </div>
+
+            <div class="work-card" data-work-cat="cultura">
+              <article
+                class="webgl-image ratio-portrait"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir projeto Ensaio em Família Cenários Sazonais"
+                data-cursor="VER OBRA ↗"
+                data-lightbox-index="9"
+                data-lightbox-src="./images/post-05-natal-familia.jpg"
+                data-lightbox-title="Cenários Sazonais — Memórias em Família"
+                data-lightbox-cat="Família &amp; Sets Temáticos"
+                data-lightbox-director="Félix Limonge"
+                data-lightbox-crew="Equipe Axis · 171+ Curtidas"
+                data-lightbox-ig="https://www.instagram.com/axisstudiocomunicacao/p/Dga-9z6mBxf/"
+                data-lightbox-desc="Além das campanhas anuais, o estúdio monta cenários sazonais exclusivos para ensaios de família, datas comemorativas e sessões temáticas."
+              >
+                <img src="./images/post-05-natal-familia.jpg" alt="Ensaio de família em cenário sazonal da Axis Studio" />
+                <div class="webgl-image__hud">
+                  <span class="mono-tag">CENÁRIOS • 171+ CURTIDAS</span>
+                  <span class="webgl-image__zoom">VER CASE ↗</span>
+                </div>
+              </article>
+              <div class="work-card__caption">
+                <span class="mono-tag">FAMÍLIA · CENOGRAFIA SAZONAL</span>
+                <h3>Sets Temáticos &amp; Afeto</h3>
+                <p>Cenografia própria montada para sessões comemorativas durante todo o ano.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AWWWARDS ARCHIVE INDEX TABLE (Hover-to-Preview Production Ledger) -->
+        <div class="archive-index reveal-item">
+          <div class="archive-index__head">
+            <div>
+              <span class="mono-tag">ÍNDICE DE PRODUÇÕES • +333 PROJETOS NO INSTAGRAM</span>
+              <h3>Outras campanhas, Reels &amp; clientes atendidos</h3>
+            </div>
+            <a
+              href="https://www.instagram.com/axisstudiocomunicacao"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-btn ghost-btn--accent"
+              data-cursor="INSTAGRAM ↗"
+            >
+              Ver perfil completo ↗
+            </a>
+          </div>
+
+          <div class="index-table" id="archive-index-table">
+            <a href="https://www.instagram.com/saocristovaotransporteturismo/reel/Df4Zr91Knlw/" target="_blank" rel="noopener noreferrer" class="index-row" data-preview-img="./images/work-sao-cristovao.jpg">
+              <span class="mono-tag">01</span>
+              <strong>São Cristóvão Transporte e Turismo</strong>
+              <span>Filme Institucional &amp; Frota</span>
+              <span class="mono-tag">REEL • 136 CURTIDAS ↗</span>
+            </a>
+            <a href="https://www.instagram.com/axisstudiocomunicacao/reel/Df2Jhe5TjIh/" target="_blank" rel="noopener noreferrer" class="index-row" data-preview-img="./images/work-engemaia.jpg">
+              <span class="mono-tag">02</span>
+              <strong>Engemaia Mobilidade (Motos Schtter)</strong>
+              <span>Lançamento &amp; Campanha Comercial</span>
+              <span class="mono-tag">REEL • 168+ CURTIDAS ↗</span>
+            </a>
+            <a href="https://www.instagram.com/conviverescola/reel/DgVjjygyEOT/" target="_blank" rel="noopener noreferrer" class="index-row" data-preview-img="./images/post-08-evento-abc.jpg">
+              <span class="mono-tag">03</span>
+              <strong>Escola Conviver — Formatura ABC</strong>
+              <span>Cobertura de Evento &amp; Storymaker</span>
+              <span class="mono-tag">REEL • 242 CURTIDAS ↗</span>
+            </a>
+            <a href="https://www.instagram.com/edileneoliveira_psicopedagoga/reel/DgFacgJMgIM/" target="_blank" rel="noopener noreferrer" class="index-row" data-preview-img="./images/work-edilene-psi.jpg">
+              <span class="mono-tag">04</span>
+              <strong>Edilene Oliveira — Psicopedagogia</strong>
+              <span>Vídeo de Posicionamento Profissional</span>
+              <span class="mono-tag">REEL • 100 CURTIDAS ↗</span>
+            </a>
+            <a href="https://www.instagram.com/vin.ifotografia/reel/DfooNlxBVlO/" target="_blank" rel="noopener noreferrer" class="index-row" data-preview-img="./images/work-nikkor-cinema.jpg">
+              <span class="mono-tag">05</span>
+              <strong>Colégio São Domingos</strong>
+              <span>Produção Audiovisual Educacional</span>
+              <span class="mono-tag">REEL • INSTITUCIONAL ↗</span>
+            </a>
+            <a href="https://www.instagram.com/axisstudiocomunicacao/reel/DgI3_cFBrkc/" target="_blank" rel="noopener noreferrer" class="index-row" data-preview-img="./images/work-bastidores-trompete.jpg">
+              <span class="mono-tag">06</span>
+              <strong>Bastidores &amp; Making-Of P&amp;B</strong>
+              <span>Direção Musical &amp; Cena de Estúdio</span>
+              <span class="mono-tag">REEL • MAKING-OF ↗</span>
+            </a>
+            <a href="https://www.instagram.com/axisstudiocomunicacao" target="_blank" rel="noopener noreferrer" class="index-row" data-preview-img="./images/highlight-xv.jpg">
+              <span class="mono-tag">07</span>
+              <strong>XV da Letícia &amp; Desfile Cardeal</strong>
+              <span>Debutantes, Moda &amp; Passarela</span>
+              <span class="mono-tag">DESTAQUES IG ↗</span>
+            </a>
+          </div>
+
+          <div id="index-floating-preview" class="index-floating-preview" aria-hidden="true">
+            <img id="index-floating-img" src="" alt="" />
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: ORYZO-INSPIRED INTERACTIVE MACRO / SENSOR LOUPE EXPLORER -->
+      <section id="lente" class="loupe-section" data-chapter-label="04 / ÓPTICA">
+        <div class="section-intro reveal-item">
+          <div class="section-intro__meta">
+            <span class="mono-tag">04 / INSPEÇÃO ÓPTICA &amp; COLOR GRADING</span>
+            <span class="mono-tag">SENSOR EXPLORER — ARRASTE A LENTE</span>
+          </div>
+          <h2 class="display-editorial">
+            Sensibilidade em cada <em class="serif-italic text-gold">pixel de luz.</em>
+          </h2>
+        </div>
+
+        <div class="loupe-lab reveal-item">
+          <div class="loupe-stage" id="loupe-stage" data-cursor="FOCAR 2.2×">
+            <img
+              id="loupe-base-img"
+              src="./images/work-casa-comfort-2.jpg"
+              alt="Inspeção óptica macro no estúdio Axis"
+              class="loupe-stage__img"
+            />
+            <div id="loupe-lens" class="loupe-lens" aria-hidden="true">
+              <div class="loupe-lens__crosshair"></div>
+              <span class="loupe-lens__badge">2.2× FOCO</span>
+            </div>
+            <div class="loupe-stage__telemetry">
+              <span id="loupe-coords" class="mono-tag">X: 50% • Y: 50%</span>
+              <span id="loupe-exif" class="mono-tag">105MM MACRO · f/2.8 · 1/160S · ISO 100</span>
+            </div>
+          </div>
+
+          <div class="loupe-controls">
+            <p class="loupe-controls__lead">
+              Passe o cursor (ou toque) sobre o quadro para inspecionar nitidez, grão de filme e acabamento
+              de iluminação. Alterne os perfis de cor do estúdio:
+            </p>
+
+            <div class="loupe-presets" role="tablist" aria-label="Perfis de imagem do estúdio">
+              <button
+                type="button"
+                class="preset-btn is-active"
+                data-preset-img="./images/work-casa-comfort-2.jpg"
+                data-preset-filter="none"
+                data-preset-exif="105MM MACRO · f/2.8 · 1/160S · ISO 100 · TEXTURA OURO"
+              >
+                <span class="mono-tag">01</span>
+                <strong>Macro &amp; Produto</strong>
+              </button>
+              <button
+                type="button"
+                class="preset-btn"
+                data-preset-img="./images/work-lowkey-portrait.jpg"
+                data-preset-filter="grayscale(100%) contrast(1.32) brightness(1.06)"
+                data-preset-exif="85MM · f/1.8 · 1/250S · ISO 100 · EDITORIAL P&amp;B"
+              >
+                <span class="mono-tag">02</span>
+                <strong>Editorial P&amp;B</strong>
+              </button>
+              <button
+                type="button"
+                class="preset-btn"
+                data-preset-img="./images/post-12-studio-portrait.jpg"
+                data-preset-filter="contrast(1.06) saturate(1.08)"
+                data-preset-exif="85MM · f/2.2 · 1/160S · ISO 100 · FUNDO INFINITO"
+              >
+                <span class="mono-tag">03</span>
+                <strong>Beauty Natural</strong>
+              </button>
+              <button
+                type="button"
+                class="preset-btn"
+                data-preset-img="./images/work-aniversario-spotlight.jpg"
+                data-preset-filter="contrast(1.08) saturate(1.06)"
+                data-preset-exif="50MM · f/2.5 · 1/200S · ISO 100 · SPOTLIGHT STUDIO"
+              >
+                <span class="mono-tag">04</span>
+                <strong>Spotlight Studio</strong>
+              </button>
+            </div>
+
+            <div class="loupe-specs-box">
+              <div>
+                <span class="mono-tag">ENTREGA</span>
+                <strong>RAW + Tratamento Fine Art</strong>
+              </div>
+              <div>
+                <span class="mono-tag">VÍDEO</span>
+                <strong>4K 60fps &amp; Color Grading</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 05: SERVIÇOS & BENCHMARK -->
+      <section id="servicos" class="services-section" data-chapter-label="05 / SERVIÇOS">
+        <div class="section-intro reveal-item">
+          <div class="section-intro__meta">
+            <span class="mono-tag">05 / ESPECIFICAÇÕES &amp; SOLUÇÕES</span>
+            <span class="mono-tag">ECOSSISTEMA COMPLETO DE COMUNICAÇÃO</span>
+          </div>
+          <h2 class="display-editorial">
+            Do ensaio à <em class="serif-italic text-gold">performance digital.</em>
+          </h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal-item">
+            <div class="service-card__head">
+              <span class="mono-tag">SPEC 01</span>
+              <span class="service-card__badge">FOTOGRAFIA</span>
+            </div>
+            <h3>Fotos &amp; Ensaios Profissionais</h3>
+            <p>
+              Retratos corporativos, ensaios individuais, família, 15 anos, moda e campanhas sazonais com direção
+              de pose e edição refinada.
+            </p>
+            <ul class="service-card__list">
+              <li>Direção artística durante toda a sessão</li>
+              <li>Pós-produção com tratamento de pele natural</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal-item">
+            <div class="service-card__head">
+              <span class="mono-tag">SPEC 02</span>
+              <span class="service-card__badge">AUDIOVISUAL</span>
+            </div>
+            <h3>Vídeos, Reels &amp; Edição</h3>
+            <p>
+              Captação cinematográfica para empresas, comerciais e criadores, com roteiro, som direto, motion e
+              corte dinâmico.
+            </p>
+            <ul class="service-card__list">
+              <li>Captação vertical e horizontal em 4K</li>
+              <li>Color grading e sound design exclusivo</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal-item">
+            <div class="service-card__head">
+              <span class="mono-tag">SPEC 03</span>
+              <span class="service-card__badge">TEMPO REAL</span>
+            </div>
+            <h3>Storymaker</h3>
+            <p>
+              Cobertura ágil de eventos, inaugurações e bastidores com olhar editorial para engajar sua audiência
+              enquanto tudo acontece.
+            </p>
+            <ul class="service-card__list">
+              <li>Entrega rápida no mesmo dia</li>
+              <li>Narrativa sequencial para Stories &amp; Reels</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal-item">
+            <div class="service-card__head">
+              <span class="mono-tag">SPEC 04</span>
+              <span class="service-card__badge">BRANDING</span>
+            </div>
+            <h3>Design &amp; Social Media</h3>
+            <p>
+              Construção de identidade visual, peças gráficas, planejamento editorial e gestão estratégica de perfis
+              que comunicam valor.
+            </p>
+            <ul class="service-card__list">
+              <li>Identidade consistente e calendário mensal</li>
+              <li>Direção estética alinhada ao posicionamento</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal-item">
+            <div class="service-card__head">
+              <span class="mono-tag">SPEC 05</span>
+              <span class="service-card__badge">MÍDIA PAGA</span>
+            </div>
+            <h3>Tráfego Pago</h3>
+            <p>
+              Gestão de campanhas no Meta Ads e Google para transformar fotos e vídeos de alto impacto em mensagens,
+              leads e vendas em Arcoverde e região.
+            </p>
+            <ul class="service-card__list">
+              <li>Segmentação regional e criativos testados</li>
+              <li>Acompanhamento de métricas e ROI</li>
+            </ul>
+          </article>
+
+          <article class="service-card service-card--highlight reveal-item">
+            <div class="service-card__head">
+              <span class="mono-tag">SPEC 06</span>
+              <span class="service-card__badge">ESPAÇO FÍSICO</span>
+            </div>
+            <h3>Locação de Studio</h3>
+            <p>
+              Estrutura completa disponível por hora ou diária para fotógrafos, marcas e criadores: cenários
+              temáticos, fundo infinito e iluminação profissional.
+            </p>
+            <ul class="service-card__list">
+              <li>Ambiente climatizado e camarim de apoio</li>
+              <li>Flashes, LEDs contínuos e modificadores</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="benchmark-panel reveal-item">
+          <div class="benchmark-panel__header">
+            <div>
+              <span class="mono-tag">BENCHMARK DE PRODUÇÃO</span>
+              <h3>Padrão Axis vs. Produção Comum</h3>
+            </div>
+            <a
+              href="https://wa.me/5587996394052?text=Quero%20saber%20os%20valores%20e%20disponibilidade%20da%20Axis%20Studio."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-btn ghost-btn--accent"
+              data-cursor="ORÇAMENTO ↗"
+            >
+              Solicitar Proposta ↗
+            </a>
+          </div>
+
+          <div class="benchmark-table">
+            <div class="benchmark-row benchmark-row--head">
+              <span>Critério</span>
+              <span>Produção Improvisada</span>
+              <span class="text-gold">Padrão Axis Studio</span>
+            </div>
+            <div class="benchmark-row">
+              <span>Iluminação &amp; Óptica</span>
+              <span>Luz ambiente instável</span>
+              <span>Setup multizona + Lentes Prime</span>
+            </div>
+            <div class="benchmark-row">
+              <span>Direção Criativa</span>
+              <span>Sem roteiro ou narrativa</span>
+              <span>Direção de Félix Limonge + roteiro integrado</span>
+            </div>
+            <div class="benchmark-row">
+              <span>Entrega &amp; Pós</span>
+              <span>Filtros genéricos</span>
+              <span>Color grading, corte rítmico e fine art</span>
+            </div>
+            <div class="benchmark-row">
+              <span>Distribuição</span>
+              <span>Postagem isolada sem alcance</span>
+              <span>Social Media + Tráfego Pago orientado</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 06: EQUIPE & CENÁRIOS -->
+      <section id="equipe" class="team-section" data-chapter-label="06 / EQUIPE">
+        <div class="section-intro reveal-item">
+          <div class="section-intro__meta">
+            <span class="mono-tag">06 / PESSOAS, TALENTOS &amp; CENÁRIOS</span>
+            <span class="mono-tag">ARCOVERDE — PERNAMBUCO</span>
+          </div>
+          <h2 class="display-editorial">
+            Uma empresa feita de <em class="serif-italic text-gold">pessoas e histórias reais.</em>
+          </h2>
+        </div>
+
+        <div class="team-layout">
+          <div class="team-card reveal-item">
+            <img src="./images/post-03-ceo-fotografo.jpg" alt="CEO Fotógrafo da Axis Studio" />
+            <div class="team-card__meta">
+              <span class="mono-tag">FOTOGRAFIA • @VIN.IFOTOGRAFIA</span>
+              <h3>CEO Fotógrafo</h3>
+              <p>Olhar técnico, domínio de luz natural e estúdio para eternizar retratos e campanhas.</p>
+            </div>
+          </div>
+
+          <div class="team-card reveal-item">
+            <img src="./images/post-02-equipe.jpg" alt="Time multidisciplinar Axis Studio" />
+            <div class="team-card__meta">
+              <span class="mono-tag">TIME INTEGRADO</span>
+              <h3>Equipe Axis Studio</h3>
+              <p>Fotógrafos, videomakers, designers, storymakers e gestores de tráfego atuando em sintonia.</p>
+            </div>
+          </div>
+
+          <div class="team-card reveal-item">
+            <img src="./images/work-quadrilha-bastidores.jpg" alt="Bastidores de produção externa e cobertura Axis Studio" />
+            <div class="team-card__meta">
+              <span class="mono-tag">COBERTURAS &amp; BASTIDORES</span>
+              <h3>Experiências &amp; Eventos</h3>
+              <p>De eventos culturais e debutantes até ativações escolares e filmes externos em todo Pernambuco.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 07: MONUMENTAL FOOTER -->
+      <footer id="footer" class="footer" data-chapter-label="07 / CONTATO">
+        <div class="footer__cta-strip">
+          <div>
+            <span class="mono-tag">PRONTO PARA O PRÓXIMO PROJETO?</span>
+            <p class="footer__lead">
+              Agende seu ensaio, filmagem comercial ou direção criativa em Arcoverde.
+            </p>
+          </div>
+          <div class="footer__links">
+            <a
+              href="https://wa.me/5587996394052"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-btn ghost-btn--lg ghost-btn--accent"
+              data-cursor="WHATSAPP ↗"
+            >
+              WhatsApp (87) 99639-4052 ↗
+            </a>
+            <a
+              href="https://www.instagram.com/axisstudiocomunicacao"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-btn ghost-btn--lg"
+            >
+              @axisstudiocomunicacao ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__monumental" aria-hidden="true">
+          <div class="footer__top-words">
+            <span>AXIS</span>
+            <span>STUDIO</span>
+          </div>
+          <div class="footer__bottom-word">COMUNICAÇÃO</div>
+        </div>
+
+        <div class="footer__legal">
+          <span class="mono-tag">© 2026 AXIS STUDIO COMUNICAÇÃO — DIREÇÃO: FÉLIX LIMONGE — ARCOVERDE, PE</span>
+          <div class="footer__legal-links">
+            <button type="button" class="legal-trigger" data-open-governance>
+              Privacidade &amp; Segurança (LGPD)
+            </button>
+            <span class="mono-tag">BLENDER 3D + WEBGL SCROLL SYNC • THREE.JS</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

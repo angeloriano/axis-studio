@@ -1,0 +1,22 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+.cache/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs & OS Artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor Local State
+.vscode/*
+!.vscode/extensions.json
+.idea/
