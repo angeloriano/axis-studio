@@ -67,6 +67,11 @@ function setupSmoothAnchors() {
   });
 }
 
+const panelRegistry = {
+  closeDockPopovers: null,
+  closeInspector: null,
+};
+
 function setupChapterNavigationAndScrollSpy() {
   const sections = Array.from(document.querySelectorAll('[data-chapter-label]'));
   const navLinks = document.querySelectorAll('[data-nav-section]');
@@ -88,11 +93,13 @@ function setupChapterNavigationAndScrollSpy() {
     settingsBtn?.setAttribute('aria-expanded', 'false');
     settingsDrawer?.setAttribute('aria-hidden', 'true');
   }
+  panelRegistry.closeDockPopovers = closePopovers;
 
   chapterToggle?.addEventListener('click', (e) => {
     e.stopPropagation();
     const next = !chapterMenu.classList.contains('is-open');
     closePopovers();
+    panelRegistry.closeInspector?.();
     if (next) {
       chapterMenu.classList.add('is-open');
       chapterToggle.classList.add('is-active');
@@ -105,6 +112,7 @@ function setupChapterNavigationAndScrollSpy() {
     e.stopPropagation();
     const next = !settingsDrawer.classList.contains('is-open');
     closePopovers();
+    panelRegistry.closeInspector?.();
     if (next) {
       settingsDrawer.classList.add('is-open');
       settingsBtn.classList.add('is-active');
@@ -148,6 +156,11 @@ function setupChapterNavigationAndScrollSpy() {
         link.classList.toggle('is-active', link.dataset.navSection === id);
       });
     }
+
+    // Auto-close 3D Inspector if user scrolls away from Hero
+    if (scrollY > window.innerHeight * 0.92) {
+      panelRegistry.closeInspector?.();
+    }
   }
 
   window.addEventListener('scroll', updateSpy, { passive: true });
@@ -164,17 +177,23 @@ function setupRigInspector(engine) {
 
   let isOpen = false;
   function setInspector(open) {
-    isOpen = open;
+    isOpen = Boolean(open);
+    if (isOpen) {
+      panelRegistry.closeDockPopovers?.();
+    }
     document.documentElement.classList.toggle('is-inspecting-3d', isOpen);
     panel?.classList.toggle('is-open', isOpen);
     panel?.setAttribute('aria-hidden', String(!isOpen));
     edgeTab?.setAttribute('aria-expanded', String(isOpen));
     dock3dBtn?.classList.toggle('is-active', isOpen);
     engine?.setInspectMode(isOpen);
-    if (isOpen && window.scrollY > window.innerHeight * 0.6) {
-      smoothScrollToY(0, 680);
+    if (isOpen && window.scrollY > window.innerHeight * 0.45) {
+      smoothScrollToY(0, 620);
     }
   }
+  panelRegistry.closeInspector = () => {
+    if (isOpen) setInspector(false);
+  };
 
   edgeTab?.addEventListener('click', () => setInspector(!isOpen));
   dock3dBtn?.addEventListener('click', () => setInspector(!isOpen));
@@ -185,6 +204,9 @@ function setupRigInspector(engine) {
       camButtons.forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       engine?.setViewPreset(btn.dataset.camPreset);
+      if (window.scrollY > window.innerHeight * 0.45) {
+        smoothScrollToY(0, 520);
+      }
     });
   });
 
@@ -206,6 +228,10 @@ function setupOverlay() {
   let isOpen = false;
   function setOpen(next) {
     isOpen = next;
+    if (isOpen) {
+      panelRegistry.closeDockPopovers?.();
+      panelRegistry.closeInspector?.();
+    }
     document.documentElement.classList.toggle('is-overlay-active', isOpen);
     openBtn?.setAttribute('aria-expanded', String(isOpen));
     overlay?.setAttribute('aria-hidden', String(!isOpen));
@@ -290,6 +316,8 @@ function setupLoupeExplorer() {
   if (!stage || !baseImg || !lens) return;
 
   let currentFilter = 'none';
+  let touchDraggingLens = false;
+  let lastPct = { x: 50, y: 44 };
 
   function updateLensBackground() {
     const safeSrc = sanitizeAssetPath(baseImg.getAttribute('src'), './images/work-casa-comfort-2.jpg');
@@ -297,13 +325,14 @@ function setupLoupeExplorer() {
     lens.style.filter = currentFilter;
   }
 
-  function moveLoupe(clientX, clientY) {
+  function moveLoupe(clientX, clientY, yOffset = 0) {
     const rect = stage.getBoundingClientRect();
     const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
-    const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+    const y = Math.max(0, Math.min(rect.height, clientY + yOffset - rect.top));
     const pctX = (x / Math.max(rect.width, 1)) * 100;
     const pctY = (y / Math.max(rect.height, 1)) * 100;
 
+    lastPct = { x: pctX, y: pctY };
     lens.style.left = `${x}px`;
     lens.style.top = `${y}px`;
     lens.style.backgroundSize = `${rect.width * 2.2}px ${rect.height * 2.2}px`;
@@ -314,31 +343,65 @@ function setupLoupeExplorer() {
     }
   }
 
+  function focusLoupeAtPct(pctX, pctY) {
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    moveLoupe(rect.left + (pctX / 100) * rect.width, rect.top + (pctY / 100) * rect.height, 0);
+  }
+
+  lens.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') {
+      e.stopPropagation();
+      touchDraggingLens = true;
+      stage.classList.add('is-inspecting');
+      updateLensBackground();
+      moveLoupe(e.clientX, e.clientY, -28);
+    }
+  });
+
   stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') {
+      // Tap places pinned 2.2x loupe cleanly without blocking page vertical scroll
+      stage.classList.add('is-inspecting');
+      updateLensBackground();
+      moveLoupe(e.clientX, e.clientY, 0);
+      return;
+    }
     stage.classList.add('is-inspecting');
     updateLensBackground();
     moveLoupe(e.clientX, e.clientY);
   });
 
   stage.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch') return;
     stage.classList.add('is-inspecting');
     updateLensBackground();
     moveLoupe(e.clientX, e.clientY);
   });
 
   stage.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') {
+      if (!touchDraggingLens) return;
+      moveLoupe(e.clientX, e.clientY, -28);
+      return;
+    }
     if (!stage.classList.contains('is-inspecting')) {
       stage.classList.add('is-inspecting');
     }
     moveLoupe(e.clientX, e.clientY);
   });
 
-  stage.addEventListener('pointerleave', () => {
+  window.addEventListener('pointerup', () => {
+    touchDraggingLens = false;
+  }, { passive: true });
+
+  stage.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'touch') return;
     stage.classList.remove('is-inspecting');
   });
 
   stage.addEventListener('pointercancel', () => {
-    stage.classList.remove('is-inspecting');
+    touchDraggingLens = false;
   });
 
   presets.forEach((btn) => {
@@ -353,10 +416,24 @@ function setupLoupeExplorer() {
         exifEl.textContent = btn.dataset.presetExif;
       }
       updateLensBackground();
+
+      // Ensure the preview stage is never offscreen above the fold when switching presets on mobile
+      const rect = stage.getBoundingClientRect();
+      if (rect.top < 64 || rect.bottom > window.innerHeight - 60) {
+        smoothScrollToY(rect.top + window.scrollY - 76, 480);
+      }
+      if (window.matchMedia('(pointer: coarse)').matches) {
+        stage.classList.add('is-inspecting');
+        focusLoupeAtPct(lastPct.x, lastPct.y);
+      }
     });
   });
 
   updateLensBackground();
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    stage.classList.add('is-inspecting');
+    requestAnimationFrame(() => focusLoupeAtPct(50, 44));
+  }
 }
 
 function setupLightbox() {
@@ -413,6 +490,8 @@ function setupLightbox() {
   }
 
   function openAt(idx) {
+    panelRegistry.closeDockPopovers?.();
+    panelRegistry.closeInspector?.();
     renderSlide(idx);
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
@@ -527,7 +606,7 @@ function setupScrollReveals() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.02, rootMargin: '60px 0px -10px 0px' }
   );
 
   items.forEach((el) => observer.observe(el));
@@ -616,6 +695,10 @@ function setupGovernanceModal() {
   if (!modal || !openBtns.length) return;
 
   function setOpen(next) {
+    if (next) {
+      panelRegistry.closeDockPopovers?.();
+      panelRegistry.closeInspector?.();
+    }
     modal.classList.toggle('is-open', next);
     modal.setAttribute('aria-hidden', String(!next));
     document.documentElement.style.overflow = next ? 'hidden' : '';

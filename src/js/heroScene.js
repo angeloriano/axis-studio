@@ -606,15 +606,20 @@ export function createHero3DScene() {
     if (viewportWidth >= 1440) {
       rigHolder.position.x = 0.2;
       rigHolder.scale.setScalar(1.08);
+      workbenchGroup.position.set(0.12, -0.18, 0);
     } else if (viewportWidth > 900) {
       rigHolder.position.x = 0.16;
       rigHolder.scale.setScalar(0.96);
-    } else if (viewportWidth > 600) {
+      workbenchGroup.position.set(0.12, -0.18, 0);
+    } else if (viewportWidth > 760) {
       rigHolder.position.x = 0.04;
       rigHolder.scale.setScalar(0.84);
+      workbenchGroup.position.set(0.08, -0.12, 0);
     } else {
-      rigHolder.position.x = 0;
-      rigHolder.scale.setScalar(0.72);
+      // Portrait mobile: center props cleanly in upper-middle open 3D stage window
+      rigHolder.position.x = 0.02;
+      rigHolder.scale.setScalar(0.78);
+      workbenchGroup.position.set(0.0, 0.22, 0);
     }
   }
 
@@ -630,25 +635,33 @@ export function createHero3DScene() {
     currentCamPos.lerp(targetPreset.camPos, lerpFactor);
     currentLookAt.lerp(targetPreset.target, lerpFactor);
 
+    const isPortraitMobile = viewportAspect < 0.85;
     const scrollProgress = Math.min(1.4, Math.max(0, scrollY / Math.max(viewportHeight, 1)));
-    const mobileDistBoost = viewportAspect < 0.85 ? 1.15 : 1.0;
+    const mobileDistBoost = isPortraitMobile ? (inspectMode ? 1.18 : 1.24) : 1.0;
+    const mobileTargetYShift = isPortraitMobile ? (inspectMode ? -0.32 : -0.16) : 0.0;
+    const px = isPortraitMobile ? 0 : pointer.x;
+    const py = isPortraitMobile ? 0 : pointer.y;
 
     camera.position.set(
-      currentCamPos.x + pointer.x * 0.26,
-      currentCamPos.y - pointer.y * 0.14 + scrollProgress * 0.35,
+      currentCamPos.x * (isPortraitMobile ? 0.72 : 1.0) + px * 0.26,
+      currentCamPos.y - py * 0.14 + scrollProgress * 0.35 + (isPortraitMobile ? 0.22 : 0),
       currentCamPos.z * mobileDistBoost + scrollProgress * 0.85
     );
-    camera.lookAt(currentLookAt);
+    camera.lookAt(
+      currentLookAt.x * (isPortraitMobile ? 0.82 : 1.0),
+      currentLookAt.y + mobileTargetYShift,
+      currentLookAt.z
+    );
 
     // Subtle workbench tilt parallax (props stay physically grounded on tabletop)
-    workbenchGroup.rotation.y = orbitOffset.yaw + pointer.x * 0.05;
-    workbenchGroup.rotation.x = orbitOffset.pitch + pointer.y * 0.025;
+    workbenchGroup.rotation.y = orbitOffset.yaw + px * 0.05;
+    workbenchGroup.rotation.x = orbitOffset.pitch + py * 0.025;
 
     if (focusRing) {
-      focusRing.rotation.z = Math.sin(elapsed * 0.65) * 0.16 + pointer.x * 0.32;
+      focusRing.rotation.z = Math.sin(elapsed * 0.65) * 0.16 + px * 0.32;
     }
     if (puckGroup) {
-      puckGroup.rotation.y = Math.sin(elapsed * 0.45) * 0.05 + pointer.x * 0.10;
+      puckGroup.rotation.y = Math.sin(elapsed * 0.45) * 0.05 + px * 0.10;
     }
     if (cadernetaGroup) {
       // Gentle resting position on leather desk pad

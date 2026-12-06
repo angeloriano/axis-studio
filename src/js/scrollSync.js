@@ -164,9 +164,10 @@ export function createScrollSyncEngine() {
   }
 
   function onResize() {
-    padding = isFixedWithPadding && !isNoFix ? 0.25 : 0;
     viewportWidth = domWrapper.clientWidth || window.innerWidth;
     viewportHeight = window.innerHeight;
+    const basePadding = viewportWidth <= 760 ? 0.14 : 0.25;
+    padding = isFixedWithPadding && !isNoFix ? basePadding : 0;
     canvasHeight = viewportHeight * (1 + padding * 2);
 
     resolution.set(viewportWidth, canvasHeight);
@@ -272,12 +273,25 @@ export function createScrollSyncEngine() {
     shaderMode = modeIndex;
   }
 
+  let lastVvWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  let lastVvHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const onVisualResize = () => {
+    if (!window.visualViewport) return;
+    const dw = Math.abs(window.visualViewport.width - lastVvWidth);
+    const dh = Math.abs(window.visualViewport.height - lastVvHeight);
+    if (dw > 2 || dh > 18) {
+      lastVvWidth = window.visualViewport.width;
+      lastVvHeight = window.visualViewport.height;
+      onResize();
+    }
+  };
+
   setupImageMeshes();
   const onOrientationChange = () => setTimeout(onResize, 120);
   window.addEventListener('resize', onResize, { passive: true });
   window.addEventListener('orientationchange', onOrientationChange, { passive: true });
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', onResize, { passive: true });
+    window.visualViewport.addEventListener('resize', onVisualResize, { passive: true });
   }
   if (window.ResizeObserver) {
     new ResizeObserver(onResize).observe(domWrapper);
@@ -301,7 +315,7 @@ export function createScrollSyncEngine() {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', onOrientationChange);
       if (window.visualViewport) {
-        window.visualViewport.removeEventListener('resize', onResize);
+        window.visualViewport.removeEventListener('resize', onVisualResize);
       }
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
